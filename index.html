@@ -11194,7 +11194,7 @@ h1{font-size:17px;margin:0}h2{font-size:19px;margin:0 0 8px}.p{font-size:12.5px;
 <script>var D=${r};
 function f(n){return n.toLocaleString("pt-BR")}function br(s){return s?s.split("-").reverse().join("/"):""}
 function start(d){var mp=D.mapas[d.uf]||D.mapas.BA,by={},mx=1;d.municipios.forEach(function(x){by[x.m]=x;if(x.total>mx)mx=x.total});
-var per="Processos abertos até "+br(d.periodoAte)+". Base de "+br(d.dataBase)+".";document.getElementById("per").textContent=per;
+var per="Processos abertos "+(d.periodoDe?"de "+br(d.periodoDe)+" a ":"até ")+br(d.periodoAte)+". Base de "+br(d.dataBase)+".";document.getElementById("per").textContent=per;
 function col(t){if(!t)return"#eef1f5";var k=Math.min(1,Math.log(1+t)/Math.log(1+mx));return"hsl(214,80%,"+(88-Math.round(k*55))+"%)"}
 var s=document.getElementById("s");s.innerHTML="";s.setAttribute("viewBox","0 0 "+mp.w+" "+mp.h);
 mp.cities.forEach(function(c){var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",c[1]);p.setAttribute("fill",col((by[c[0]]||{}).total||0));var t=document.createElementNS("http://www.w3.org/2000/svg","title");t.textContent=c[0]+": "+f((by[c[0]]||{}).total||0)+" processo(s)";p.appendChild(t);p.addEventListener("click",function(e){e.stopPropagation();fix(c[0],p)});p.addEventListener("mouseenter",function(){if(!sel)show(c[0])});p.addEventListener("mouseleave",function(){if(!sel)total()});s.appendChild(p)});
