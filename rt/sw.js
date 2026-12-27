@@ -1,5 +1,5 @@
 // Guarda o app para abrir sem internet e entrega as fotos e vídeos que estão no aparelho.
-const CACHE = "rt-solo-my5zvkni", CASCA = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./assets/exportar-CU7GkUxC.js","./assets/html2canvas.esm-B0tyYwQk.js","./assets/index-AFNbK9gw.css","./assets/index-BoflJSvG.js","./assets/index-WOFcG8UX.js","./assets/index.es-C16II2CA.js","./assets/jspdf.es.min-Fj3O-6JS.js","./assets/purify.es-CFh60W_8.js"];
+const CACHE = "rt-solo-my5zzh7o", CASCA = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./assets/exportar-Dv8L072F.js","./assets/html2canvas.esm-B0tyYwQk.js","./assets/index-AFNbK9gw.css","./assets/index-BoflJSvG.js","./assets/index-CtEzzipJ.js","./assets/index.es-Bx-rJAcs.js","./assets/jspdf.es.min-BzfdsJSk.js","./assets/purify.es-CFh60W_8.js"];
 const abrir = () => new Promise((ok, erro) => { const p = indexedDB.open("rt-solo", 1); p.onupgradeneeded = () => { p.result.createObjectStore("dados"); p.result.createObjectStore("arquivos"); }; p.onsuccess = () => ok(p.result); p.onerror = () => erro(p.error); });
 const pegar = async (store, chave) => { const db = await abrir(); return new Promise((ok) => { const r = db.transaction(store).objectStore(store).get(chave); r.onsuccess = () => ok(r.result); r.onerror = () => ok(undefined); }); };
 
